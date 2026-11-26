@@ -59,21 +59,21 @@ async function sendCommand(cmd, vibDuration = 20) {
   }
 }
 
-// --- JOYSTICK VIRTUAL FLOTANTE ---
+// --- JOYSTICK VIRTUAL FLOTANTE (CON POINTER EVENTS) ---
 const joyZone = document.getElementById('joystick-zone');
 const joyBase = document.getElementById('joystick-base');
 const joyStick = document.getElementById('joystick-stick');
 
-let activeTouchId = null;
+let activePointerId = null;
 let originX = 0;
 let originY = 0;
 
-const MAX_RADIUS = 45;     // Recorrido visual máximo del stick
-const DEADZONE_X = 22;     // Píxeles para activar izquierda/derecha
-const DEADZONE_DOWN = 28;  // Píxeles para activar bajada rápida
-const THRESHOLD_UP = 42;   // Píxeles para hard drop (más alto para evitar accidentes)
+const MAX_RADIUS = 45;
+const DEADZONE_X = 20;
+const DEADZONE_DOWN = 26;
+const THRESHOLD_UP = 40;
 
-let currentDirX = null;    // 'L', 'R' o null
+let currentDirX = null;
 let isDownActive = false;
 let upTriggered = false;
 
@@ -93,8 +93,7 @@ function setHorizontalDir(dir) {
   stopHorizontalRepeat();
 
   if (dir) {
-    sendCommand(dir, 18); // Primer paso inmediato
-    // Repetición automática tras mantener 220ms (estilo DAS/ARR de Tetris)
+    sendCommand(dir, 18);
     repeatTimeout = setTimeout(() => {
       repeatInterval = setInterval(() => {
         sendCommand(dir, 12);
@@ -104,7 +103,7 @@ function setHorizontalDir(dir) {
 }
 
 function resetJoystick() {
-  activeTouchId = null;
+  activePointerId = null;
   joyBase.style.display = 'none';
   joyStick.style.transform = 'translate(-50%, -50%)';
 
@@ -116,40 +115,28 @@ function resetJoystick() {
   upTriggered = false;
 }
 
-joyZone.addEventListener('touchstart', (e) => {
-  e.preventDefault();
-  if (activeTouchId !== null) return;
-
-  const touch = e.changedTouches[0];
-  activeTouchId = touch.identifier;
+joyZone.addEventListener('pointerdown', (e) => {
+  if (activePointerId !== null) return;
+  
+  // Captura el dedo al instante para que el navegador no robe el gesto
+  joyZone.setPointerCapture(e.pointerId);
+  activePointerId = e.pointerId;
 
   const rect = joyZone.getBoundingClientRect();
-  originX = touch.clientX;
-  originY = touch.clientY;
+  originX = e.clientX;
+  originY = e.clientY;
 
   joyBase.style.left = `${originX - rect.left}px`;
   joyBase.style.top = `${originY - rect.top}px`;
   joyBase.style.display = 'block';
 });
 
-joyZone.addEventListener('touchmove', (e) => {
-  e.preventDefault();
-  if (activeTouchId === null) return;
+joyZone.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== activePointerId) return;
 
-  // Buscar el dedo asignado al joystick (por si pulsas botones con la otra mano a la vez)
-  let touch = null;
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    if (e.changedTouches[i].identifier === activeTouchId) {
-      touch = e.changedTouches[i];
-      break;
-    }
-  }
-  if (!touch) return;
+  const dx = e.clientX - originX;
+  const dy = e.clientY - originY;
 
-  const dx = touch.clientX - originX;
-  const dy = touch.clientY - originY;
-
-  // Limitar visualmente el stick dentro del círculo
   const dist = Math.hypot(dx, dy);
   const clampedDist = Math.min(dist, MAX_RADIUS);
   const angle = Math.atan2(dy, dx);
@@ -157,7 +144,7 @@ joyZone.addEventListener('touchmove', (e) => {
   const stickY = Math.sin(angle) * clampedDist;
   joyStick.style.transform = `translate(calc(-50% + ${stickX}px), calc(-50% + ${stickY}px))`;
 
-  // 1. Eje Horizontal (Izquierda / Derecha)
+  // 1. Eje Horizontal
   if (dx < -DEADZONE_X) {
     setHorizontalDir('L');
   } else if (dx > DEADZONE_X) {
@@ -166,7 +153,7 @@ joyZone.addEventListener('touchmove', (e) => {
     setHorizontalDir(null);
   }
 
-  // 2. Eje Vertical Abajo (Soft Drop continuo)
+  // 2. Eje Vertical Abajo
   if (dy > DEADZONE_DOWN && Math.abs(dy) > Math.abs(dx) * 0.8) {
     if (!isDownActive) {
       isDownActive = true;
@@ -177,27 +164,24 @@ joyZone.addEventListener('touchmove', (e) => {
     sendCommand('d', 0);
   }
 
-  // 3. Eje Vertical Arriba (Hard Drop único por tirón)
+  // 3. Eje Vertical Arriba
   if (dy < -THRESHOLD_UP && Math.abs(dy) > Math.abs(dx) * 1.2) {
     if (!upTriggered) {
       upTriggered = true;
       sendCommand('U', 35);
     }
   } else if (dy > -THRESHOLD_UP * 0.6) {
-    upTriggered = false; // Rearma al volver al centro
+    upTriggered = false;
   }
 });
 
-joyZone.addEventListener('touchend', (e) => {
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    if (e.changedTouches[i].identifier === activeTouchId) {
-      resetJoystick();
-      break;
-    }
-  }
+joyZone.addEventListener('pointerup', (e) => {
+  if (e.pointerId === activePointerId) resetJoystick();
 });
 
-joyZone.addEventListener('touchcancel', resetJoystick);
+joyZone.addEventListener('pointercancel', (e) => {
+  if (e.pointerId === activePointerId) resetJoystick();
+});
 
 // --- BOTONES DERECHOS (HOLD Y ROTACIONES) ---
 document.querySelectorAll('button[data-cmd]').forEach(btn => {
