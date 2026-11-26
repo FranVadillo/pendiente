@@ -2,36 +2,38 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mando Tetris Pendiente</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <button id="btn-connect">🔵 Conectar Pendiente</button>
-    <div id="status">Estado: Desconectado</div>
-  </header>
+  <main class="controller">
+    <!-- ZONA IZQUIERDA: Cruceta en cruz -->
+    <section class="left-zone">
+      <div class="dpad">
+        <button class="dpad-btn up" data-cmd="U">▲</button>
+        <button class="dpad-btn left" data-cmd="L">◀</button>
+        <div class="dpad-center"></div>
+        <button class="dpad-btn right" data-cmd="R">▶</button>
+        <button class="dpad-btn down" id="btn-down">▼</button>
+      </div>
+    </section>
 
-  <main class="gamepad">
-    <!-- Botones superiores -->
-    <div class="row-top">
-      <button class="btn-action" data-cmd="H">HOLD</button>
-      <button class="btn-action" data-cmd="U">DROP</button>
-    </div>
+    <!-- ZONA CENTRAL: Conexión y estado -->
+    <section class="center-zone">
+      <button id="btn-connect">🔵 Conectar</button>
+      <div id="status">Desconectado</div>
+    </section>
 
-    <!-- Cruceta de dirección -->
-    <div class="row-dpad">
-      <button class="btn-dir" data-cmd="L">⬅️</button>
-      <button class="btn-dir" id="btn-down">⬇️</button>
-      <button class="btn-dir" data-cmd="R">➡️</button>
-    </div>
-
-    <!-- Botones de rotación -->
-    <div class="row-rot">
-      <button class="btn-rot" data-cmd="A">↺</button>
-      <button class="btn-rot" data-cmd="C">↻</button>
-    </div>
+    <!-- ZONA DERECHA: Hold y Rotaciones -->
+    <section class="right-zone">
+      <button class="btn-hold" data-cmd="H">HOLD</button>
+      <div class="action-buttons">
+        <button class="btn-round btn-a" data-cmd="A">↺</button>
+        <button class="btn-round btn-c" data-cmd="C">↻</button>
+      </div>
+    </section>
   </main>
 
   <script src="app.js"></script>
