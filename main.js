@@ -1,22 +1,5 @@
 const statusText = document.getElementById('status');
 const btnConnect = document.getElementById('btn-connect');
-const btnFullscreen = document.getElementById('btn-fullscreen');
-
-// --- PANTALLA COMPLETA Y HORIZONTAL ---
-async function enterLandscapeFullscreen() {
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    }
-    if (screen.orientation && screen.orientation.lock) {
-      await screen.orientation.lock('landscape');
-    }
-  } catch (err) {
-    statusText.innerText = `Aviso: ${err.message}`;
-  }
-}
-
-btnFullscreen.addEventListener('click', enterLandscapeFullscreen);
 
 // --- BLUETOOTH (NORDIC UART) ---
 const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
@@ -27,9 +10,6 @@ let txCharacteristic = null;
 const encoder = new TextEncoder();
 
 btnConnect.addEventListener('click', async () => {
-  // También activa pantalla completa + horizontal al darle a conectar
-  enterLandscapeFullscreen();
-
   if (bleDevice && bleDevice.gatt.connected) {
     bleDevice.gatt.disconnect();
     return;
