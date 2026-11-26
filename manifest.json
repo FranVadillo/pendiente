@@ -1,0 +1,9 @@
+{
+  "name": "Mando Tetris Pendiente",
+  "short_name": "Tetris Mando",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#141416",
+  "theme_color": "#141416"
+}

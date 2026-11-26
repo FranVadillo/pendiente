@@ -9,6 +9,26 @@ let bleDevice = null;
 let txCharacteristic = null;
 const encoder = new TextEncoder();
 
+// --- PANTALLA COMPLETA Y HORIZONTAL AUTOMÁTICOS ---
+async function enterLandscapeFullscreen() {
+  try {
+    // 1. Pedir pantalla completa si no lo está ya
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+    // 2. Bloquear orientación en horizontal (funciona en Chrome Android)
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch (err) {
+    // Si el navegador o iOS lo bloquea, lo ignora sin dar error
+    console.log('Fullscreen/orientación no soportada:', err);
+  }
+}
+
+// Se activa solo con el primer toque en cualquier parte de la web
+document.addEventListener('pointerdown', enterLandscapeFullscreen, { once: true });
+
 btnConnect.addEventListener('click', async () => {
   if (bleDevice && bleDevice.gatt.connected) {
     bleDevice.gatt.disconnect();
