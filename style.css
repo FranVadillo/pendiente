@@ -1,0 +1,68 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh; /* Ocupa toda la pantalla del móvil sin barras */
+  justify-content: space-between;
+}
+
+header {
+  text-align: center;
+}
+
+#btn-connect {
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  background-color: #2196f3;
+  color: white;
+}
+
+#status {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaa;
+  font-family: monospace;
+}
+
+.gamepad {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.row-top, .row-dpad, .row-rot {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  background-color: #262626;
+  color: white;
+  font-size: 24px;
+  padding: 20px;
+  flex: 1;
+  touch-action: manipulation; /* Evita retardo de 300ms al tocar en móviles */
+}
+
+button:active {
+  background-color: #4caf50;
+  transform: scale(0.96);
+}
