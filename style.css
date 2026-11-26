@@ -10,9 +10,10 @@ body {
   color: #ffffff;
   font-family: system-ui, -apple-system, sans-serif;
   margin: 0;
-  padding: 15px 25px;
+  padding: 10px 15px;
   height: 100dvh;
-  overflow: hidden; /* Evita cualquier scroll accidental */
+  width: 100vw;
+  overflow: hidden;
 }
 
 /* Estructura principal horizontal en 3 columnas */
@@ -22,10 +23,10 @@ body {
   align-items: center;
   height: 100%;
   width: 100%;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* --- ZONA IZQUIERDA: CRUCETA --- */
+/* --- ZONA IZQUIERDA: CRUCETA ADAPTABLE --- */
 .left-zone {
   display: flex;
   justify-content: center;
@@ -34,20 +35,23 @@ body {
 }
 
 .dpad {
+  /* Se adapta al alto o ancho disponible sin pasarse de 68px */
+  --btn-size: min(68px, 24vh, 11vw);
   display: grid;
-  grid-template-columns: repeat(3, 68px);
-  grid-template-rows: repeat(3, 68px);
+  grid-template-columns: repeat(3, var(--btn-size));
+  grid-template-rows: repeat(3, var(--btn-size));
 }
 
 .dpad-btn {
   background-color: #2b2b30;
   border: 2px solid #3c3c42;
   color: #e0e0e0;
-  font-size: 24px;
+  font-size: clamp(16px, 4vh, 24px);
   display: flex;
   justify-content: center;
   align-items: center;
   touch-action: manipulation;
+  padding: 0;
 }
 
 .dpad-btn:active {
@@ -74,8 +78,9 @@ body {
   align-items: center;
   justify-content: flex-start;
   height: 100%;
-  padding-top: 10px;
-  gap: 8px;
+  padding-top: 8px;
+  gap: 6px;
+  min-width: 110px;
 }
 
 #btn-connect {
@@ -83,9 +88,10 @@ body {
   color: white;
   border: none;
   border-radius: 20px;
-  padding: 10px 18px;
-  font-size: 14px;
+  padding: 8px 14px;
+  font-size: 13px;
   font-weight: bold;
+  white-space: nowrap;
   touch-action: manipulation;
 }
 
@@ -94,7 +100,7 @@ body {
 }
 
 #status {
-  font-size: 12px;
+  font-size: 11px;
   color: #888;
   font-family: monospace;
   text-align: center;
@@ -107,7 +113,7 @@ body {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 25px;
+  gap: min(25px, 6vh);
 }
 
 .btn-hold {
@@ -115,8 +121,8 @@ body {
   border: 2px solid #3c3c42;
   color: #ffb74d;
   font-weight: bold;
-  font-size: 15px;
-  padding: 10px 26px;
+  font-size: clamp(12px, 3.5vh, 15px);
+  padding: 8px 22px;
   border-radius: 20px;
   touch-action: manipulation;
 }
@@ -128,22 +134,25 @@ body {
 
 .action-buttons {
   display: flex;
-  gap: 20px;
+  gap: min(20px, 3vw);
   align-items: center;
 }
 
 .btn-round {
-  width: 78px;
-  height: 78px;
+  /* También se adapta al tamaño de pantalla */
+  --round-size: min(78px, 26vh, 13vw);
+  width: var(--round-size);
+  height: var(--round-size);
   border-radius: 50%;
   border: 2px solid #444;
   background-color: #d32f2f;
   color: white;
-  font-size: 30px;
+  font-size: clamp(20px, 6vh, 30px);
   display: flex;
   justify-content: center;
   align-items: center;
   touch-action: manipulation;
+  padding: 0;
 }
 
 .btn-round:active {
@@ -151,8 +160,7 @@ body {
   transform: scale(0.94);
 }
 
-/* Ligera inclinación ergonómica tipo mando NES/Game Boy */
-.btn-a { transform: translateY(12px); }
-.btn-c { transform: translateY(-12px); }
-.btn-a:active { transform: translateY(12px) scale(0.94); }
-.btn-c:active { transform: translateY(-12px) scale(0.94); }
+.btn-a { transform: translateY(10px); }
+.btn-c { transform: translateY(-10px); }
+.btn-a:active { transform: translateY(10px) scale(0.94); }
+.btn-c:active { transform: translateY(-10px) scale(0.94); }
