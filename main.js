@@ -1,5 +1,22 @@
 const statusText = document.getElementById('status');
 const btnConnect = document.getElementById('btn-connect');
+const btnFullscreen = document.getElementById('btn-fullscreen');
+
+// --- PANTALLA COMPLETA Y HORIZONTAL ---
+async function enterLandscapeFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch (err) {
+    statusText.innerText = `Aviso: ${err.message}`;
+  }
+}
+
+btnFullscreen.addEventListener('click', enterLandscapeFullscreen);
 
 // --- BLUETOOTH (NORDIC UART) ---
 const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
@@ -9,27 +26,10 @@ let bleDevice = null;
 let txCharacteristic = null;
 const encoder = new TextEncoder();
 
-// --- PANTALLA COMPLETA Y HORIZONTAL AUTOMÁTICOS ---
-async function enterLandscapeFullscreen() {
-  try {
-    // 1. Pedir pantalla completa si no lo está ya
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      await document.documentElement.requestFullscreen();
-    }
-    // 2. Bloquear orientación en horizontal (funciona en Chrome Android)
-    if (screen.orientation && screen.orientation.lock) {
-      await screen.orientation.lock('landscape');
-    }
-  } catch (err) {
-    // Si el navegador o iOS lo bloquea, lo ignora sin dar error
-    console.log('Fullscreen/orientación no soportada:', err);
-  }
-}
-
-// Se activa solo con el primer toque en cualquier parte de la web
-document.addEventListener('pointerdown', enterLandscapeFullscreen, { once: true });
-
 btnConnect.addEventListener('click', async () => {
+  // También activa pantalla completa + horizontal al darle a conectar
+  enterLandscapeFullscreen();
+
   if (bleDevice && bleDevice.gatt.connected) {
     bleDevice.gatt.disconnect();
     return;
@@ -79,7 +79,7 @@ async function sendCommand(cmd, vibDuration = 20) {
   }
 }
 
-// --- JOYSTICK VIRTUAL FLOTANTE (CON POINTER EVENTS) ---
+// --- JOYSTICK VIRTUAL FLOTANTE ---
 const joyZone = document.getElementById('joystick-zone');
 const joyBase = document.getElementById('joystick-base');
 const joyStick = document.getElementById('joystick-stick');
@@ -138,7 +138,6 @@ function resetJoystick() {
 joyZone.addEventListener('pointerdown', (e) => {
   if (activePointerId !== null) return;
   
-  // Captura el dedo al instante para que el navegador no robe el gesto
   joyZone.setPointerCapture(e.pointerId);
   activePointerId = e.pointerId;
 
@@ -206,9 +205,8 @@ joyZone.addEventListener('pointercancel', (e) => {
 // --- BOTONES DERECHOS (HOLD Y ROTACIONES) ---
 document.querySelectorAll('button[data-cmd]').forEach(btn => {
   const cmd = btn.getAttribute('data-cmd');
-  btn.addEventListener('touchstart', (e) => {
+  btn.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     sendCommand(cmd, 25);
   });
-  btn.addEventListener('mousedown', () => sendCommand(cmd, 25));
 });

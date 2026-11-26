@@ -36,7 +36,7 @@ body {
   border-radius: 20px;
   background-color: #1c1c20;
   border: 2px dashed #2d2d34;
-  touch-action: none; /* Vital para evitar scroll al arrastrar */
+  touch-action: none;
 }
 
 .joystick-hint {
@@ -55,7 +55,7 @@ body {
   background-color: rgba(255, 255, 255, 0.06);
   border: 2px solid #4caf50;
   transform: translate(-50%, -50%);
-  display: none; /* Aparece donde apoyes el dedo */
+  display: none;
   pointer-events: none;
 }
 
@@ -79,8 +79,8 @@ body {
   justify-content: flex-start;
   height: 100%;
   padding-top: 8px;
-  gap: 6px;
-  min-width: 105px;
+  gap: 8px;
+  min-width: 115px;
 }
 
 #btn-connect {
@@ -97,6 +97,21 @@ body {
 
 #btn-connect:active {
   background-color: #1976d2;
+}
+
+#btn-fullscreen {
+  background-color: #2b2b30;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+#btn-fullscreen:active {
+  background-color: #3c3c42;
 }
 
 #status {
