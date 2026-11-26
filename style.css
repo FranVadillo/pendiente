@@ -16,7 +16,6 @@ body {
   overflow: hidden;
 }
 
-/* Estructura principal horizontal en 3 columnas */
 .controller {
   display: flex;
   justify-content: space-between;
@@ -26,49 +25,50 @@ body {
   gap: 8px;
 }
 
-/* --- ZONA IZQUIERDA: CRUCETA ADAPTABLE --- */
+/* --- ZONA IZQUIERDA: JOYSTICK VIRTUAL --- */
 .left-zone {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  flex: 1;
+  flex: 1.2;
+  height: 100%;
+  border-radius: 20px;
+  background-color: #1c1c20;
+  border: 2px dashed #2d2d34;
+  touch-action: none; /* Vital para evitar scroll al arrastrar */
 }
 
-.dpad {
-  /* Se adapta al alto o ancho disponible sin pasarse de 68px */
-  --btn-size: min(68px, 24vh, 11vw);
-  display: grid;
-  grid-template-columns: repeat(3, var(--btn-size));
-  grid-template-rows: repeat(3, var(--btn-size));
+.joystick-hint {
+  color: #44444e;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  pointer-events: none;
 }
 
-.dpad-btn {
-  background-color: #2b2b30;
-  border: 2px solid #3c3c42;
-  color: #e0e0e0;
-  font-size: clamp(16px, 4vh, 24px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  touch-action: manipulation;
-  padding: 0;
+.joystick-base {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 2px solid #4caf50;
+  transform: translate(-50%, -50%);
+  display: none; /* Aparece donde apoyes el dedo */
+  pointer-events: none;
 }
 
-.dpad-btn:active {
+.joystick-stick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   background-color: #4caf50;
-  border-color: #66bb6a;
-  color: white;
-}
-
-.dpad .up    { grid-column: 2; grid-row: 1; border-radius: 14px 14px 0 0; border-bottom: none; }
-.dpad .left  { grid-column: 1; grid-row: 2; border-radius: 14px 0 0 14px; border-right: none; }
-.dpad .right { grid-column: 3; grid-row: 2; border-radius: 0 14px 14px 0; border-left: none; }
-.dpad .down  { grid-column: 2; grid-row: 3; border-radius: 0 0 14px 14px; border-top: none; }
-
-.dpad-center {
-  grid-column: 2;
-  grid-row: 2;
-  background-color: #2b2b30;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+  transform: translate(-50%, -50%);
 }
 
 /* --- ZONA CENTRAL: ESTADO --- */
@@ -80,7 +80,7 @@ body {
   height: 100%;
   padding-top: 8px;
   gap: 6px;
-  min-width: 110px;
+  min-width: 105px;
 }
 
 #btn-connect {
@@ -113,7 +113,7 @@ body {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: min(25px, 6vh);
+  gap: min(25px, 6dvh);
 }
 
 .btn-hold {
@@ -121,7 +121,7 @@ body {
   border: 2px solid #3c3c42;
   color: #ffb74d;
   font-weight: bold;
-  font-size: clamp(12px, 3.5vh, 15px);
+  font-size: clamp(12px, 3.5dvh, 15px);
   padding: 8px 22px;
   border-radius: 20px;
   touch-action: manipulation;
@@ -139,15 +139,14 @@ body {
 }
 
 .btn-round {
-  /* También se adapta al tamaño de pantalla */
-  --round-size: min(78px, 26vh, 13vw);
+  --round-size: min(78px, 27dvh, 13vw);
   width: var(--round-size);
   height: var(--round-size);
   border-radius: 50%;
   border: 2px solid #444;
   background-color: #d32f2f;
   color: white;
-  font-size: clamp(20px, 6vh, 30px);
+  font-size: clamp(20px, 6dvh, 30px);
   display: flex;
   justify-content: center;
   align-items: center;

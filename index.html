@@ -9,14 +9,11 @@
 <body>
 
   <main class="controller">
-    <!-- ZONA IZQUIERDA: Cruceta en cruz -->
-    <section class="left-zone">
-      <div class="dpad">
-        <button class="dpad-btn up" data-cmd="U">▲</button>
-        <button class="dpad-btn left" data-cmd="L">◀</button>
-        <div class="dpad-center"></div>
-        <button class="dpad-btn right" data-cmd="R">▶</button>
-        <button class="dpad-btn down" id="btn-down">▼</button>
+    <!-- ZONA IZQUIERDA: Joystick Virtual -->
+    <section class="left-zone" id="joystick-zone">
+      <div class="joystick-hint">JOYSTICK</div>
+      <div class="joystick-base" id="joystick-base">
+        <div class="joystick-stick" id="joystick-stick"></div>
       </div>
     </section>
 
@@ -36,6 +33,6 @@
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
