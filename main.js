@@ -32,7 +32,8 @@ btnConnect.addEventListener('click', async () => {
     statusText.innerText = 'Listo para jugar';
   } catch (error) {
     console.error(error);
-    statusText.innerText = 'Error / Cancelado';
+    //statusText.innerText = 'Error / Cancelado';
+    statusText.innerText = error.message;
   }
 });
 
