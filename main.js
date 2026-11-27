@@ -24,6 +24,7 @@ btnConnect.addEventListener('click', async () => {
 
     statusText.innerText = 'Conectando...';
     const server = await bleDevice.gatt.connect();
+    await new Promise(resolve => setTimeout(resolve, 200));
     const service = await server.getPrimaryService(UART_SERVICE_UUID);
     txCharacteristic = await service.getCharacteristic(UART_TX_CHAR_UUID);
 
